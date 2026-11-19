@@ -1,4 +1,4 @@
-import type { Lang } from "./dictionary";
+import type { Lang } from "@/data/dictionary"
 import type { FaqCard } from "@/components/ui/faq-drawer";
 
 // Draft copy for the "toolbox" drawer: edit freely, 3–7 cards.

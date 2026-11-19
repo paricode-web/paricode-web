@@ -2,7 +2,7 @@
 // Your sitemap has /projects, /about and /contact as their own pages, so Home
 // only teases them: work + toolbox here, and a closing call-to-action that links to /contact.
 import Link from "next/link";
-import { dict, type Lang } from "@/lib/dictionary";
+import { dict, type Lang } from "@/data/dictionary";
 import Hero from "@/components/Hero";
 import ProjectStack from "@/components/ProjectStack";
 import TechDrawer from "@/components/TechDrawer";

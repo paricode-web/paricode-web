@@ -1,4 +1,4 @@
-import { dict, type Lang } from "@/lib/dictionary";
+import { dict, type Lang } from "@/data/dictionary";
 
 export const STACK = [
   "Next.js",

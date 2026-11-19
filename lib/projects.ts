@@ -1,4 +1,4 @@
-import type { Lang } from "./dictionary";
+import type { Lang } from "@/data/dictionary"
 
 export type Project = {
   title: Record<Lang, string>;
