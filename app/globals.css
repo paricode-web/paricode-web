@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ink: #1a1a1a;
+  --color-cream: #f2eee6;
+  --color-accent: #e8590c;
+  --color-muted: var(--muted);
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono-brand), ui-monospace, monospace;
+  --font-fa: var(--font-fa-face), Tahoma, sans-serif;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+}
+
+/* RTL: the strip starts at the right edge, so it has to travel the other way */
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+html[dir="rtl"] .animate-marquee { animation-name: marquee-rtl; }
+
+:root { --bg: #f2eee6; --fg: #1a1a1a; --muted: #6b6963; --line: rgb(26 26 26 / 0.14); }
+:root.dark { --bg: #1a1a1a; --fg: #f2eee6; --muted: #a9a59c; --line: rgb(242 238 230 / 0.16); }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+}
+
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "zero", "calt"; /* Inter personality */
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s, color .25s;
+}
+html[lang="fa"] body { font-family: var(--font-fa); font-feature-settings: normal; }
+/* never track Persian letters (breaks the joins) */
+html[lang="fa"] * { letter-spacing: 0 !important; }
+::selection { background: var(--color-accent); color: #fff; }
+.line { border-color: var(--line); }
