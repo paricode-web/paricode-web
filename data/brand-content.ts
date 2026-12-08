@@ -1,0 +1,132 @@
+// data/brand-content.ts
+export const content = {
+  en: {
+    hero: {
+      eyebrow: "Pixel Project · Web design & development studio",
+      title: "Pixel & Logic.",
+      subtitle:
+        "We design and build fast, multilingual websites for businesses, from brand identity to launch.",
+      primary: "Start your project",
+      secondary: "See our work",
+    },
+    services: {
+      eyebrow: "What we do",
+      title: "Everything your website needs, handled end to end.",
+      items: [
+        { title: "Business websites & landing pages", text: "Fast, responsive, SEO-ready sites built in Next.js." },
+        { title: "Brand to code", text: "Your Figma design system implemented faithfully, down to the pixel." },
+        { title: "Multilingual & RTL", text: "Persian, Arabic and English built properly from day one, not patched later." },
+        { title: "Dashboards & web apps", text: "Clear interfaces and reliable logic for internal tools and client portals." },
+      ],
+    },
+    process: {
+      eyebrow: "How we work",
+      title: "A clear process, no surprises.",
+      steps: [
+        { n: "01", title: "Discover", text: "We learn your business, audience and goals, then agree on scope and timeline." },
+        { n: "02", title: "Design", text: "We shape structure and visuals in Figma, or work from your existing brand." },
+        { n: "03", title: "Build", text: "We develop in Next.js and TypeScript, with regular previews so you can follow progress." },
+        { n: "04", title: "Launch & support", text: "We test, deploy and stay available after launch for fixes and improvements." },
+      ],
+    },
+    work: {
+      eyebrow: "Selected work",
+      title: "Websites built around each brand.",
+      caseStudy: "Case study",
+      live: "Live site",
+    },
+    about: {
+      eyebrow: "The studio",
+      title: "A small studio with a high bar.",
+      text: "Pixel Project is a web design and development studio. We turn brand identities and design files into fast, accessible, production-ready websites, and we build the logic behind them. Our focus is precision, clear communication and work that holds up after launch.",
+      principles: [
+        { title: "Precision", text: "What you approve in the design is what ships." },
+        { title: "Clarity", text: "Plain language, fixed milestones and honest timelines." },
+        { title: "Reliability", text: "Clean, documented code that is easy to extend." },
+      ],
+    },
+    faq: {
+      eyebrow: "Before we start",
+      title: "Questions clients ask us.",
+      items: [
+        { q: "How long does a website take?", a: "A landing page usually takes one to two weeks, and a full multi-page site three to six, depending on scope and how quickly content arrives." },
+        { q: "How is pricing decided?", a: "We quote per project after a short discovery call, with a fixed scope so there are no hidden costs." },
+        { q: "Can you work from our existing brand?", a: "Yes. We work from your Figma files and brand guidelines, or help shape the visual direction if you don't have them yet." },
+        { q: "Do you build in Persian, Arabic and English?", a: "Yes. RTL layout, typography and language switching are part of how we build, not an add-on." },
+        { q: "What happens after launch?", a: "We hand over the code and deployment, and offer support for fixes and improvements." },
+      ],
+    },
+    contact: {
+      eyebrow: "Contact",
+      title: "Tell us about your project.",
+      text: "A few lines are enough. We reply within one business day.",
+      fields: { name: "Name", email: "Email", type: "Project type", budget: "Budget range", message: "What do you need?" },
+      submit: "Send request",
+    },
+  },
+
+  fa: {
+    hero: {
+      eyebrow: "پیکسل پروژه · استودیوی طراحی و توسعه وب",
+      title: "Pixel & Logic.",
+      subtitle:
+        "ما برای کسب‌وکارها وب‌سایت سریع و چندزبانه طراحی و پیاده‌سازی می‌کنیم؛ از هویت برند تا انتشار.",
+      primary: "شروع پروژه",
+      secondary: "دیدن نمونه‌کارها",
+    },
+    services: {
+      eyebrow: "خدمات ما",
+      title: "هر آنچه وب‌سایت شما نیاز دارد، از ابتدا تا انتها.",
+      items: [
+        { title: "سایت معرفی و لندینگ", text: "سایت‌های سریع، ریسپانسیو و سئو‌پسند با Next.js." },
+        { title: "از برند تا کد", text: "پیاده‌سازی دقیق طرح و سیستم طراحی فیگمای شما، تا سطح پیکسل." },
+        { title: "چندزبانه و راست‌به‌چپ", text: "فارسی، عربی و انگلیسی از همان ابتدا اصولی ساخته می‌شود، نه وصله‌ای." },
+        { title: "داشبورد و اپلیکیشن وب", text: "رابط‌های روشن و منطق قابل‌اعتماد برای ابزارهای داخلی و پورتال مشتریان." },
+      ],
+    },
+    process: {
+      eyebrow: "روش کار",
+      title: "فرایندی روشن، بدون غافلگیری.",
+      steps: [
+        { n: "۰۱", title: "شناخت", text: "کسب‌وکار، مخاطب و هدف شما را می‌شناسیم و درباره‌ی دامنه و زمان‌بندی توافق می‌کنیم." },
+        { n: "۰۲", title: "طراحی", text: "ساختار و ظاهر را در فیگما شکل می‌دهیم، یا بر پایه‌ی هویت برند موجود شما کار می‌کنیم." },
+        { n: "۰۳", title: "توسعه", text: "با Next.js و TypeScript می‌سازیم و در طول مسیر پیش‌نمایش می‌دهیم تا پیشرفت را ببینید." },
+        { n: "۰۴", title: "انتشار و پشتیبانی", text: "تست، استقرار و پس از انتشار هم برای رفع مشکل و بهبود در کنار شما هستیم." },
+      ],
+    },
+    work: {
+      eyebrow: "نمونه‌کارها",
+      title: "وب‌سایت‌هایی که حول هر برند ساخته شده‌اند.",
+      caseStudy: "مطالعه‌ی موردی",
+      live: "مشاهده‌ی سایت",
+    },
+    about: {
+      eyebrow: "درباره‌ی استودیو",
+      title: "استودیویی کوچک با استانداردی بالا.",
+      text: "پیکسل پروژه یک استودیوی طراحی و توسعه‌ی وب است. ما هویت برند و فایل‌های طراحی را به وب‌سایت‌های سریع، در‌دسترس و آماده‌ی تولید تبدیل می‌کنیم و منطق پشت آن‌ها را هم می‌سازیم. تمرکز ما بر دقت، ارتباط شفاف و کاری است که بعد از انتشار هم پایدار بماند.",
+      principles: [
+        { title: "دقت", text: "آنچه در طراحی تأیید می‌کنید، همان منتشر می‌شود." },
+        { title: "شفافیت", text: "زبان ساده، مراحل مشخص و زمان‌بندی صادقانه." },
+        { title: "اطمینان", text: "کد تمیز و مستند که توسعه‌اش آسان است." },
+      ],
+    },
+    faq: {
+      eyebrow: "پیش از شروع",
+      title: "پرسش‌هایی که مشتریان از ما می‌پرسند.",
+      items: [
+        { q: "ساخت یک وب‌سایت چقدر زمان می‌برد؟", a: "یک لندینگ معمولاً یک تا دو هفته و یک سایت چندصفحه‌ای سه تا شش هفته است، بسته به حجم کار و سرعت تحویل محتوا." },
+        { q: "قیمت چگونه تعیین می‌شود؟", a: "پس از یک جلسه‌ی کوتاه شناخت، برای هر پروژه با دامنه‌ی مشخص قیمت می‌دهیم تا هزینه‌ی پنهانی نباشد." },
+        { q: "آیا می‌توانید بر پایه‌ی برند فعلی ما کار کنید؟", a: "بله. بر پایه‌ی فایل‌های فیگما و راهنمای برند شما کار می‌کنیم، یا اگر ندارید در شکل‌دادن مسیر بصری کمک می‌کنیم." },
+        { q: "آیا فارسی، عربی و انگلیسی را پشتیبانی می‌کنید؟", a: "بله. چیدمان راست‌به‌چپ، تایپوگرافی و تغییر زبان جزو روش ساخت ماست، نه افزونه." },
+        { q: "بعد از انتشار چه می‌شود؟", a: "کد و استقرار را تحویل می‌دهیم و برای رفع مشکل و بهبود پشتیبانی ارائه می‌کنیم." },
+      ],
+    },
+    contact: {
+      eyebrow: "تماس",
+      title: "درباره‌ی پروژه‌تان بگویید.",
+      text: "چند خط کافی است. ظرف یک روز کاری پاسخ می‌دهیم.",
+      fields: { name: "نام", email: "ایمیل", type: "نوع پروژه", budget: "بازه‌ی بودجه", message: "به چه چیزی نیاز دارید؟" },
+      submit: "ارسال درخواست",
+    },
+  },
+};
