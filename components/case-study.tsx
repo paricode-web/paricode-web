@@ -1,139 +1,219 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { Lang } from "@/data/dictionary";
-import { dict } from "@/data/dictionary";
-import type { Project } from "@/data/projects";
+import type { ReactNode } from "react";
+import { dict, type Lang } from "@/data/dictionary";
+import { projects, type Project } from "@/data/projects";
 
-const labels: Record<
-  Lang,
-  { role: string; problem: string; decisions: string; why: string; tradeoff: string; challenge: string; issue: string; fix: string; result: string; metrics: string }
-> = {
+const L = {
   en: {
-    role: "My role",
-    problem: "The problem",
-    decisions: "Key decisions",
-    why: "Why",
+    year: "Year",
+    stack: "Stack",
+    links: "Links",
+    role: "Role",
+    problem: "Problem",
+    approach: "Approach",
     tradeoff: "Trade-off",
-    challenge: "The hard part",
-    issue: "Challenge",
-    fix: "How I solved it",
+    challenge: "Challenge",
     result: "Result",
-    metrics: "Measured",
+    next: "Next project",
   },
   fa: {
-    role: "نقش من",
+    year: "سال",
+    stack: "فناوری",
+    links: "پیوندها",
+    role: "نقش",
     problem: "مسئله",
-    decisions: "تصمیم‌های کلیدی",
-    why: "چرا",
-    tradeoff: "هزینهٔ این انتخاب",
-    challenge: "بخش سخت کار",
-    issue: "چالش",
-    fix: "چطور حل شد",
+    approach: "رویکرد",
+    tradeoff: "بده‌بستان",
+    challenge: "چالش",
     result: "نتیجه",
-    metrics: "اندازه‌گیری‌شده",
+    next: "پروژهٔ بعدی",
   },
-};
+} as const;
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/* Unfilled placeholders like "[..]" or "[write what you did]" are never shown. */
+const real = (s?: string) => !!s && !/[[\]]/.test(s);
+
+function Block({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="mt-14">
-      <h2 className="font-mono text-xs uppercase tracking-widest text-muted">{title}</h2>
-      <div className="mt-4 space-y-4 text-base leading-8">{children}</div>
+    <section className="grid gap-4 border-t border-[var(--line)] py-12 md:grid-cols-12 md:gap-10 md:py-16">
+      <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--muted)] md:col-span-3 rtl:tracking-normal">
+        {label}
+      </h2>
+      <div className="md:col-span-8 md:col-start-5">{children}</div>
     </section>
   );
 }
 
 export function CaseStudy({ project, lang }: { project: Project; lang: Lang }) {
-  const t = labels[lang];
-  const ui = dict[lang].ui;
+  const t = dict[lang];
+  const l = L[lang];
   const cs = project.caseStudy[lang];
-  const backArrow = lang === "fa" ? "→" : "←";
+  const back = lang === "fa" ? "→" : "←";
+
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(index + 1) % projects.length];
+  const year = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { useGrouping: false }).format(
+    project.year,
+  );
+  const metrics = (project.metrics ?? []).filter((m) => real(m.value));
 
   return (
-    <article className="mx-auto max-w-3xl px-6 pb-16 pt-32">
-      <Link href={`/${lang}/projects`} className="font-mono text-sm text-muted hover:text-accent">
-        {backArrow} {ui.allProjects}
-      </Link>
+    <article className="pb-24">
+      {/* header */}
+      <header className="mx-auto max-w-6xl px-4 pt-28 md:px-8 md:pt-36">
+        <Link
+          href={`/${lang}/projects`}
+          className="inline-flex items-center gap-2 font-mono text-xs text-[var(--muted)] transition-colors hover:text-accent"
+        >
+          <span aria-hidden>{back}</span>
+          {t.ui.allProjects}
+        </Link>
 
-      <p className="mt-10 font-mono text-sm text-muted">{project.year}</p>
-      <h1 className="mt-2 text-4xl font-bold">{project.title[lang]}</h1>
-      <p className="mt-4 text-lg leading-8 text-muted">{project.summary[lang]}</p>
+        <h1 className="mt-10 text-5xl font-semibold tracking-tight md:text-8xl rtl:leading-[1.25] rtl:tracking-normal">
+          {project.title[lang]}
+          <span className="ms-2 inline-block size-3 bg-accent md:size-5" aria-hidden />
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+          {project.summary[lang]}
+        </p>
+      </header>
 
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="stack">
-        {project.stack.map((s) => (
-          <li key={s} className="line rounded-full border px-3 py-1 font-mono text-xs" dir="ltr">
-            {s}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6 flex flex-wrap gap-6 text-sm">
-        {project.live && (
-          <a className="underline underline-offset-4 hover:text-accent" href={project.live} target="_blank" rel="noreferrer">
-            {ui.live}
-          </a>
-        )}
-        {project.repo && (
-          <a className="underline underline-offset-4 hover:text-accent" href={project.repo} target="_blank" rel="noreferrer">
-            {ui.code}
-          </a>
-        )}
-      </div>
-
-      {project.metrics && project.metrics.length > 0 && (
-        <Section title={t.metrics}>
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {project.metrics.map((m) => (
-              <div key={m.label.en} className="line rounded-xl border p-4">
-                <dt className="text-sm text-muted">{m.label[lang]}</dt>
-                <dd className="mt-1 font-mono text-2xl font-semibold" dir="ltr">
-                  {m.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
+      {/* image (only when a real screenshot exists) */}
+      {project.image && (
+        <div className="mx-auto mt-14 max-w-6xl px-4 md:px-8">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--line)]">
+            <Image
+              src={project.image}
+              alt={project.title[lang]}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1100px, 92vw"
+              className="object-cover object-top"
+            />
+          </div>
+        </div>
       )}
 
-      <Section title={t.role}>
-        <p>{cs.role}</p>
-      </Section>
+      <div className="mx-auto mt-16 max-w-6xl px-4 md:mt-24 md:px-8">
+        {/* facts */}
+        <dl className="grid gap-8 pb-12 text-sm md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-3">
+            <dt className="font-mono text-xs uppercase text-[var(--muted)]">{l.year}</dt>
+            <dd className="mt-2">{year}</dd>
+          </div>
+          <div className="md:col-span-5">
+            <dt className="font-mono text-xs uppercase text-[var(--muted)]">{l.stack}</dt>
+            <dd className="mt-2" dir="ltr">
+              <span className="block text-start rtl:text-right">{project.stack.join(" · ")}</span>
+            </dd>
+          </div>
+          {(project.live || project.repo) && (
+            <div className="md:col-span-4">
+              <dt className="font-mono text-xs uppercase text-[var(--muted)]">{l.links}</dt>
+              <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-b border-[var(--line)] transition-colors hover:border-accent hover:text-accent"
+                  >
+                    {t.ui.live} {t.arrow}
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-b border-[var(--line)] transition-colors hover:border-accent hover:text-accent"
+                  >
+                    {t.ui.code} {t.arrow}
+                  </a>
+                )}
+              </dd>
+            </div>
+          )}
+        </dl>
 
-      <Section title={t.problem}>
-        <p>{cs.problem}</p>
-      </Section>
+        {real(cs.role) && (
+          <Block label={l.role}>
+            <p className="text-xl leading-relaxed md:text-2xl">{cs.role}</p>
+          </Block>
+        )}
 
-      <Section title={t.decisions}>
-        <ol className="space-y-6">
-          {cs.decisions.map((d) => (
-            <li key={d.title} className="line rounded-xl border p-5">
-              <h3 className="text-lg font-semibold">{d.title}</h3>
-              <p className="mt-2">
-                <strong>{t.why}: </strong>
-                {d.why}
-              </p>
-              <p className="mt-2">
-                <strong>{t.tradeoff}: </strong>
-                {d.tradeoff}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+        {real(cs.problem) && (
+          <Block label={l.problem}>
+            <p className="text-xl leading-relaxed md:text-2xl">{cs.problem}</p>
+          </Block>
+        )}
 
-      <Section title={t.challenge}>
-        <p>
-          <strong>{t.issue}: </strong>
-          {cs.challenge.issue}
-        </p>
-        <p>
-          <strong>{t.fix}: </strong>
-          {cs.challenge.fix}
-        </p>
-      </Section>
+        {cs.decisions.length > 0 && (
+          <Block label={l.approach}>
+            <ol className="space-y-12">
+              {cs.decisions.map((d) => (
+                <li key={d.title}>
+                  <h3 className="text-xl font-medium">{d.title}</h3>
+                  <p className="mt-3 leading-relaxed text-[var(--muted)]">{d.why}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                    <span className="me-2 font-mono text-xs uppercase">{l.tradeoff}</span>
+                    {d.tradeoff}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Block>
+        )}
 
-      <Section title={t.result}>
-        <p>{cs.result}</p>
-      </Section>
+        {(real(cs.challenge.issue) || real(cs.challenge.fix)) && (
+          <Block label={l.challenge}>
+            {real(cs.challenge.issue) && (
+              <p className="text-xl leading-relaxed md:text-2xl">{cs.challenge.issue}</p>
+            )}
+            {real(cs.challenge.fix) && (
+              <p className="mt-5 leading-relaxed text-[var(--muted)]">{cs.challenge.fix}</p>
+            )}
+          </Block>
+        )}
+
+        {(real(cs.result) || metrics.length > 0) && (
+          <Block label={l.result}>
+            {real(cs.result) && <p className="text-xl leading-relaxed md:text-2xl">{cs.result}</p>}
+            {metrics.length > 0 && (
+              <dl className="mt-10 grid gap-8 sm:grid-cols-3">
+                {metrics.map((m) => (
+                  <div key={m.label.en}>
+                    <dd className="text-4xl font-semibold tracking-tight">{m.value}</dd>
+                    <dt className="mt-2 font-mono text-xs uppercase text-[var(--muted)]">
+                      {m.label[lang]}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </Block>
+        )}
+
+        {/* next project */}
+        {next.slug !== project.slug && (
+          <Link
+            href={`/${lang}/projects/${next.slug}`}
+            className="group block border-t border-[var(--line)] pt-12 md:pt-16"
+          >
+            <span className="font-mono text-xs uppercase text-[var(--muted)]">{l.next}</span>
+            <span className="mt-4 flex items-center justify-between gap-6 text-4xl font-semibold tracking-tight transition-colors duration-500 group-hover:text-accent md:text-6xl rtl:tracking-normal">
+              {next.title[lang]}
+              <span
+                aria-hidden
+                className="transition-transform duration-500 group-hover:translate-x-2 rtl:group-hover:-translate-x-2"
+              >
+                {t.arrow}
+              </span>
+            </span>
+          </Link>
+        )}
+      </div>
     </article>
   );
 }

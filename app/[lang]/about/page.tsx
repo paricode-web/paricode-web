@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Section from "@/components/Section";
-import SkillsGrid from "@/components/SkillsGrid";
+
 import AboutStudio from "@/components/AboutStudio";
 import { dict, isLang } from "@/data/dictionary";
 
@@ -20,7 +20,7 @@ export default async function About({ params }: P) {
     <>
       <AboutStudio lang={lang} />
       <Section eyebrow={d.about.toolboxTitle}>
-        <SkillsGrid lang={lang} />
+      
       </Section>
     </>
   );

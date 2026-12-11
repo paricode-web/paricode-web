@@ -21,25 +21,29 @@ export type Project = {
   /** آدرس صفحهٔ case study: /projects/<slug> */
   slug: string;
   title: Record<Lang, string>;
+  /** دسته‌بندی کوتاه که در فهرست پروژه‌ها نشان داده می‌شود */
+  category?: Record<Lang, string>;
   year: number;
   summary: Record<Lang, string>;
   caseStudy: Record<Lang, CaseStudy>;
-  /** عددهای واقعی، با Lighthouse / PageSpeed / bundle analyzer اندازه بگیر */
+  /** عددهای واقعی، با Lighthouse / PageSpeed اندازه بگیر */
   metrics?: Metric[];
   stack: string[];
   live?: string;
   repo?: string;
-  /** Optional screenshot, e.g. "/projects/sayeh.png" (put it in /public/projects). */
+  /** Optional screenshot, e.g. "/projects/sayeh-art.png" (put it in /public/projects). */
   image?: string;
 };
 
-// نکته: هر چیزی که با کار واقعی‌ات نمی‌خواند را تغییر بده یا حذف کن.
-// مقادیر داخل [براکت] را با عدد و جزئیات واقعی پر کن؛ عدد ساختگی نگذار.
+// نکته: هر مقدار داخل [براکت] در سایت نمایش داده نمی‌شود تا وقتی آن را با متن یا عدد واقعی پر کنی.
+// عدد ساختگی نگذار.
 
 export const projects: Project[] = [
   {
     slug: "sayeh-art",
+        image: "/project/sayeh-project.png",
     title: { en: "Sayeh Art", fa: "سایه آرت" },
+    category: { en: "Art brand", fa: "برند هنری" },
     year: 2026,
     summary: {
       en: "Website for an art brand where the artwork leads and the interface stays out of the way.",
@@ -100,70 +104,40 @@ export const projects: Project[] = [
     live: "https://sayeh-art.netlify.app",
   },
   {
-    slug: "costchi",
-    title: { en: "Costchi", fa: "کاستچی" },
+    slug: "kabir-lastik",
+      image: "/project/kabir.png",
+    title: { en: "Kabir Lastik Varna", fa: "کبیر لاستیک وارنا" },
+    category: { en: "Industrial website", fa: "وب‌سایت صنعتی" },
     year: 2026,
     summary: {
-      en: "Landing page for a product-cost calculation tool, where motion explains how the tool works.",
-      fa: "لندینگ ابزار محاسبهٔ قیمت تمام‌شدهٔ محصول؛ انیمیشن اینجا کار توضیح‌دادن را انجام می‌دهد.",
+      en: "Corporate website for an industrial rubber manufacturer, built around a navy and bronze identity.",
+      fa: "وب‌سایت شرکتی یک تولیدکنندهٔ صنعتی لاستیک، بر پایهٔ هویت بصری سرمه‌ای و برنزی.",
     },
+    // هر مقدار داخل [براکت] تا وقتی پر نشود در سایت دیده نمی‌شود.
     caseStudy: {
       en: {
-        role: "Frontend implementation and motion design for the landing page.",
-        problem:
-          "A cost-calculation tool is abstract. Visitors need to understand what it does in seconds, not after reading a feature list.",
-        decisions: [
-          {
-            title: "Motion that explains, not decorates",
-            why: "Framer Motion is used to show the flow from inputs to final cost, so the animation carries information.",
-            tradeoff: "Fewer purely decorative effects, which keeps the page focused.",
-          },
-          {
-            title: "Respect reduced motion",
-            why: "Animated pages can be uncomfortable for some users, so animations fall back to simple states when the system asks for it.",
-            tradeoff: "Two code paths to test instead of one.",
-          },
-        ],
-        challenge: {
-          issue: "Adding animation without hurting performance or making the page feel heavy.",
-          fix: "[Describe what you did: animating transform/opacity only, lazy-loading sections, bundle impact you measured.]",
-        },
-        result: "[One honest sentence about the outcome, plus the bundle size or Lighthouse number below.]",
+        role: "[Your role on this project]",
+        problem: "[What the factory needed from its website]",
+        decisions: [],
+        challenge: { issue: "[Hardest part]", fix: "[How you solved it]" },
+        result: "[One honest sentence about the outcome]",
       },
       fa: {
-        role: "پیاده‌سازی فرانت‌اند و طراحی حرکت برای صفحهٔ لندینگ.",
-        problem:
-          "ابزار محاسبهٔ قیمت تمام‌شده انتزاعی است. بازدیدکننده باید در چند ثانیه بفهمد ابزار چه می‌کند، نه بعد از خواندن لیست امکانات.",
-        decisions: [
-          {
-            title: "حرکتی که توضیح می‌دهد، نه تزئین",
-            why: "Framer Motion برای نشان‌دادن مسیر از ورودی‌ها تا قیمت نهایی استفاده شده تا خود انیمیشن اطلاعات منتقل کند.",
-            tradeoff: "افکت صرفاً تزئینی کمتر شد، که صفحه را متمرکزتر نگه می‌دارد.",
-          },
-          {
-            title: "احترام به reduced motion",
-            why: "انیمیشن برای بعضی کاربران آزاردهنده است؛ پس وقتی سیستم درخواست کند، حرکت‌ها به حالت ساده برمی‌گردند.",
-            tradeoff: "دو مسیر کد برای تست، به‌جای یکی.",
-          },
-        ],
-        challenge: {
-          issue: "اضافه‌کردن انیمیشن بدون افت عملکرد و بدون سنگین‌شدن صفحه.",
-          fix: "[آنچه کردی را بنویس: انیمیشن فقط روی transform/opacity، lazy-load بخش‌ها، اثر روی bundle که اندازه گرفتی.]",
-        },
-        result: "[یک جملهٔ صادقانه دربارهٔ نتیجه، به‌همراه عدد bundle یا Lighthouse در پایین.]",
+        role: "[نقش تو در این پروژه]",
+        problem: "[کارخانه از وب‌سایتش چه می‌خواست]",
+        decisions: [],
+        challenge: { issue: "[سخت‌ترین بخش]", fix: "[راه‌حل]" },
+        result: "[یک جملهٔ صادقانه دربارهٔ نتیجه]",
       },
     },
-    metrics: [
-      { label: { en: "Lighthouse Performance", fa: "Lighthouse عملکرد" }, value: "[..]" },
-      { label: { en: "JS bundle (first load)", fa: "حجم JS (لود اول)" }, value: "[..] kB" },
-      { label: { en: "CLS", fa: "CLS" }, value: "[..]" },
-    ],
-    stack: ["Next.js", "Tailwind", "Framer Motion"],
-    live: "https://costchi.netlify.app",
+    stack: ["Next.js", "Tailwind"], // با ابزارهایی که واقعاً استفاده کردی یکی کن
+    live: "https://kabirlastic.netlify.app",
   },
   {
     slug: "al-mohammad",
+      image: "/project/al.png",
     title: { en: "Al Mohammad — Office History", fa: "آل‌محمد — تاریخچهٔ دفتر" },
+    category: { en: "Law office · FA / EN / AR", fa: "دفتر حقوقی · سه‌زبانه" },
     year: 2026,
     summary: {
       en: "Trilingual (FA / EN / AR) law-office history page with a timeline that draws itself as you scroll.",
@@ -235,7 +209,9 @@ export const projects: Project[] = [
   },
   {
     slug: "poliscope",
+      image: "/project/poliscope.png",
     title: { en: "Poliscope", fa: "پولیسکوپ" },
+    category: { en: "News website", fa: "سایت خبری" },
     year: 2026,
     summary: {
       en: "Persian news website with a full Figma identity (logo, colors, typography) carried into code as design tokens.",
@@ -303,6 +279,7 @@ export const projects: Project[] = [
       { label: { en: "Themes", fa: "تم‌ها" }, value: "Light / Dark" },
     ],
     stack: ["Next.js", "TypeScript", "Tailwind", "Figma", "Design tokens"],
+    live: "https://poliiscope.netlify.app",
     repo: "https://github.com/paricode-web/poliscope",
   },
 ];

@@ -29,7 +29,7 @@ export default function NavLinks({
           onMouseEnter={() => setActive(item.href)}
           onFocus={() => setActive(item.href)}
           onBlur={() => setActive(null)}
-          className="group relative rounded-full px-4 py-2 text-sm font-medium transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-90"
+          className="group relative rounded-full px-2.5 py-2 text-sm font-medium sm:px-4 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-90"
         >
           {active === item.href && (
             <motion.span
